@@ -1,0 +1,14 @@
+# Lab runtime artifacts
+.tunnel_url
+.loot_url
+.tunnel.log
+.loot-tunnel.log
+*.pid
+.env
+bin/
+data/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/

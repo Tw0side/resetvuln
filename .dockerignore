@@ -1,0 +1,17 @@
+.git
+.gitignore
+.dockerignore
+.env
+.tunnel_url
+.loot_url
+.tunnel.pid
+.loot-tunnel.pid
+.tunnel.log
+.loot-tunnel.log
+bin/
+data/
+README.md
+AGENT.md
+lab.sh
+**/__pycache__
+**/*.pyc

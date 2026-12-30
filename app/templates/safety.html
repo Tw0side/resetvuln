@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}About this training environment &middot; Harborline Operations Hub{% endblock %}
+{% block body_class %}page-safety{% endblock %}
+
+{% block content %}
+<main class="shell narrow-main">
+  <article class="safety-sheet">
+    <p class="eyebrow">Training environment</p>
+    <h1>This handbook is a sandbox.</h1>
+    <p class="page-lede">Harborline Operations Hub is a fictional application built to show how one web security flaw can lead to a full account takeover. Everything here is for supervised, hands-on training.</p>
+
+    <div class="callout callout--danger" role="note">
+      <strong>Intentionally vulnerable. Not safe for real use.</strong>
+      <p>The application is missing security controls on purpose. Do not enter real passwords, personal details, customer records, or any other sensitive information.</p>
+    </div>
+
+    <h2>What you should know</h2>
+    <ul class="safety-list">
+      <li><strong>The tunnel is public.</strong> When the lab is running, anyone who knows or guesses the tunnel URL can reach it. The URL is not a password.</li>
+      <li><strong>The sandbox is ephemeral.</strong> Stop and remove it as soon as your session is over. Use <code>./lab.sh clean</code> to delete the containers, the database volume, logs, and downloaded tunnel binary.</li>
+      <li><strong>Docker is the only boundary.</strong> The container limits what the app can reach, but it does not isolate you from the network, your browser, or the tunnel. Run this lab only on a machine you do not mind exposing to deliberately insecure software.</li>
+      <li><strong>The code is teaching material.</strong> Never copy the vulnerable patterns into a real project. The flaws are intentional and dangerous outside this sandbox.</li>
+    </ul>
+
+    <h2>What this lab demonstrates</h2>
+    <p>A visitor-supplied search phrase is reflected into the page without escaping. Because the site's session cookie can be read by JavaScript, a crafted link can send that cookie to another server. Possessing the cookie is enough to act as the signed-in user, and the password form trusts the session alone. The full chain ends with the original owner locked out of their account.</p>
+
+    <div class="safety-actions">
+      <a class="btn btn--primary" href="{{ url_for('search') }}">Go to the handbook</a>
+      {% if user %}
+      <a class="btn btn--ghost" href="{{ url_for('profile') }}">Open my profile</a>
+      {% else %}
+      <a class="btn btn--ghost" href="{{ url_for('login') }}">Sign in</a>
+      {% endif %}
+    </div>
+  </article>
+</main>
+{% endblock %}

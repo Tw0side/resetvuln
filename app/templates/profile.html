@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}My profile &middot; Harborline Operations Hub{% endblock %}
+{% block body_class %}page-profile{% endblock %}
+
+{% block content %}
+<main class="shell profile-main">
+  <header class="page-head">
+    <p class="eyebrow">Account</p>
+    <h1>My profile</h1>
+    <p class="page-lede">Your details, as they appear across Harborline systems. Contact People Operations if anything needs correcting.</p>
+  </header>
+
+  <div class="profile-grid">
+    <aside class="id-card" aria-label="Employee details">
+      <div class="id-card__banner">
+        <span class="id-card__badge">Harborline</span>
+      </div>
+      <div class="id-card__body">
+        <div class="avatar avatar--xl" aria-hidden="true">{{ user.initials }}</div>
+        <h2>{{ user.display_name }}</h2>
+        <p class="id-card__role">{{ user.role }}</p>
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Active employee</span>
+
+        <dl class="facts">
+          <div>
+            <dt>Work email</dt>
+            <dd>{{ user.email }}</dd>
+          </div>
+          <div>
+            <dt>Team</dt>
+            <dd>{{ user.team }}</dd>
+          </div>
+          <div>
+            <dt>Based in</dt>
+            <dd>{{ user.location }}</dd>
+          </div>
+          <div>
+            <dt>Employee ID</dt>
+            <dd>{{ user.employee_id }}</dd>
+          </div>
+          <div>
+            <dt>Joined Harborline</dt>
+            <dd>{{ user.joined }}</dd>
+          </div>
+        </dl>
+      </div>
+    </aside>
+
+    <div class="profile-content">
+      <section class="panel" aria-labelledby="password-heading">
+        <div class="panel-head">
+          <span class="panel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5M12 14.5v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <h2 id="password-heading">Password</h2>
+            <p class="panel-sub">Keep your Harborline account secure.</p>
+          </div>
+        </div>
+
+        <p class="panel-text">Choose a new password for your account. Updating it signs you out of all active sessions, including this one.</p>
+
+        {% if error %}
+        <div class="alert alert--error" role="alert">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6.2V11M10 13.6v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>{{ error }}</span>
+        </div>
+        {% endif %}
+
+        <form class="password-form" method="post" action="{{ url_for('reset_password') }}">
+          <div class="field">
+            <label for="new_password">New password</label>
+            <input id="new_password" name="new_password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="At least 8 characters" required>
+            <span class="field-note">Use 8 to 128 characters. Longer passphrases are welcome.</span>
+          </div>
+          <div class="field">
+            <label for="confirm_password">Confirm new password</label>
+            <input id="confirm_password" name="confirm_password" type="password" minlength="8" maxlength="128" autocomplete="new-password" placeholder="Type it once more" required>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn--primary" type="submit">
+              Update password
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <span class="form-actions__hint">You'll be asked to sign in again.</span>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel panel--quiet" aria-labelledby="details-heading">
+        <div class="panel-head">
+          <span class="panel-icon panel-icon--soft" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 19c.8-3.2 3.2-5 6.5-5s5.7 1.8 6.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+          <div>
+            <h2 id="details-heading">Profile details</h2>
+            <p class="panel-sub">Managed by People Operations.</p>
+          </div>
+        </div>
+        <p class="panel-text">Name, team, location, and role changes are handled through the employee change request in the HR portal. Updates usually appear here within one business day.</p>
+      </section>
+    </div>
+  </div>
+</main>
+{% endblock %}

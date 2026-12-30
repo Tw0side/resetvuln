@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}{% if q %}Search: {{ q }}{% else %}Handbook{% endif %} &middot; Harborline Operations Hub{% endblock %}
+{% block body_class %}page-handbook{% endblock %}
+
+{% block content %}
+<main class="shell handbook-main">
+  <section class="search-hero" aria-labelledby="handbook-heading">
+    <div class="search-hero__copy">
+      <p class="hero-kicker">Operations handbook</p>
+      <h1 id="handbook-heading">What can we help you find?</h1>
+      <p class="hero-lede">Search playbooks, policies, and field guides written by teams across Harborline.</p>
+    </div>
+
+    <form class="search-form" method="get" action="{{ url_for('search') }}" role="search">
+      <label class="sr-only" for="handbook-search">Search the handbook</label>
+      <svg class="search-form__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m15.6 15.6 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="handbook-search" name="q" type="search" value="{{ q }}" placeholder="Try &ldquo;delayed freight&rdquo; or &ldquo;scanner outage&rdquo;" autocomplete="off">
+      <button class="btn btn--accent" type="submit">Search</button>
+    </form>
+
+    <div class="popular-row">
+      <span class="popular-label">Popular right now</span>
+      <a href="{{ url_for('search', q='refund') }}">Refunds</a>
+      <a href="{{ url_for('search', q='missing pallet') }}">Missing pallet</a>
+      <a href="{{ url_for('search', q='cold chain') }}">Cold chain</a>
+      <a href="{{ url_for('search', q='scanner') }}">Scanner outage</a>
+    </div>
+  </section>
+
+  <section class="results-section" aria-labelledby="results-heading">
+    <div class="results-head">
+      <div>
+        {% if q %}
+          {% if q.strip() %}
+          <h2 id="results-heading" class="results-title">Results for <span class="query-term">{{ q | safe }}</span></h2>
+          {% else %}
+          <h2 id="results-heading" class="results-title">Browse the handbook</h2>
+          {% endif %}
+        {% else %}
+        <h2 id="results-heading" class="results-title">Start with the essentials</h2>
+        {% endif %}
+        <p class="results-sub">Reviewed by the teams who own each process.</p>
+      </div>
+      <span class="result-count">{{ results|length }} {{ 'playbook' if results|length == 1 else 'playbooks' }}</span>
+    </div>
+
+    {% if results %}
+    <div class="doc-grid">
+      {% for article in results %}
+      <a class="doc-card" href="{{ url_for('document', doc_id=article.id) }}">
+        <div class="doc-card__meta">
+          <span class="tag tag--{{ article.category|lower|replace(' ', '-') }}">{{ article.category }}</span>
+          <span class="doc-card__updated">Updated {{ article.updated_at }}</span>
+        </div>
+        <h3>{{ article.title }}</h3>
+        <p>{{ article.summary }}</p>
+        <div class="doc-card__foot">
+          <span>{{ article.read_time }}</span>
+          <span class="doc-card__link">Read playbook
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-state__icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><circle cx="14" cy="14" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20.5 20.5 6 6M10.5 14h7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <h3>No playbooks matched that search</h3>
+      <p>Try a shorter phrase, check the spelling, or start from one of the topics below.</p>
+      <div class="empty-state__links">
+        <a class="chip" href="{{ url_for('search', q='delayed freight') }}">Delayed freight</a>
+        <a class="chip" href="{{ url_for('search', q='handoff') }}">Driver handoff</a>
+        <a class="chip" href="{{ url_for('search', q='refund') }}">Refunds &amp; credits</a>
+        <a class="chip" href="{{ url_for('search') }}">Browse all</a>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,46 @@
+name: harborline-lab
+
+services:
+  web:
+    build: .
+    image: harborline-ops-hub-web:lab
+    container_name: harborline-web
+    command: ["python", "app/app.py"]
+    ports:
+      - "8080:8080"
+    environment:
+      # Lab-only signing key. Override with SECRET_KEY in your shell if you like.
+      SECRET_KEY: "${SECRET_KEY:-harborline-training-only-signing-key-change-me}"
+      DATABASE_PATH: "/data/portal.db"
+      PORT: "8080"
+    volumes:
+      - portal_data:/data
+    init: true
+    restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/healthz', timeout=2)",
+        ]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+
+  loot:
+    build: .
+    image: harborline-ops-hub-loot:lab
+    container_name: harborline-collector
+    command: ["python", "attacker/loot_server.py"]
+    ports:
+      - "9999:9999"
+    environment:
+      PORT: "9999"
+    init: true
+    restart: unless-stopped
+
+volumes:
+  portal_data:

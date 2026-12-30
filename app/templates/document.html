@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} &middot; Harborline Operations Hub{% endblock %}
+{% block body_class %}page-document{% endblock %}
+
+{% block content %}
+<main class="shell doc-main">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{{ url_for('search') }}">Handbook</a>
+    <span aria-hidden="true">/</span>
+    <a href="{{ url_for('search', q=article.category) }}">{{ article.category }}</a>
+    <span aria-hidden="true">/</span>
+    <span aria-current="page">{{ article.title }}</span>
+  </nav>
+
+  <div class="doc-layout">
+    <article class="doc-sheet">
+      <header class="doc-header">
+        <div class="doc-header__meta">
+          <span class="tag tag--{{ article.category|lower|replace(' ', '-') }}">{{ article.category }}</span>
+          <span>{{ article.read_time }}</span>
+        </div>
+        <h1>{{ article.title }}</h1>
+        <p class="doc-lede">{{ article.summary }}</p>
+        <div class="doc-byline">
+          <span class="avatar avatar--sm avatar--paper" aria-hidden="true">{{ article.owner.split()[0][0] }}{{ article.owner.split()[-1][0] }}</span>
+          <div>
+            <span class="doc-byline__label">Playbook owner</span>
+            <span class="doc-byline__name">{{ article.owner }} &middot; Reviewed {{ article.updated_at }}</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="doc-body">
+        {% for paragraph in article.body.split('\n\n') %}
+        <p>{{ paragraph }}</p>
+        {% endfor %}
+      </div>
+
+      <footer class="doc-footer">
+        <a class="back-link" href="{{ url_for('search') }}">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10H5M9 5.5 4.5 10 9 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back to the handbook
+        </a>
+        <span class="doc-footer__note">Found something out of date? Tell the playbook owner.</span>
+      </footer>
+    </article>
+
+    <aside class="doc-aside" aria-label="Playbook details">
+      <div class="aside-card">
+        <p class="aside-label">At a glance</p>
+        <dl class="aside-facts">
+          <div>
+            <dt>Category</dt>
+            <dd>{{ article.category }}</dd>
+          </div>
+          <div>
+            <dt>Owner</dt>
+            <dd>{{ article.owner }}</dd>
+          </div>
+          <div>
+            <dt>Last reviewed</dt>
+            <dd>{{ article.updated_at }}</dd>
+          </div>
+          <div>
+            <dt>Reading time</dt>
+            <dd>{{ article.read_time }}</dd>
+          </div>
+        </dl>
+      </div>
+
+      {% if related %}
+      <div class="aside-card">
+        <p class="aside-label">Related playbooks</p>
+        <ul class="related-list">
+          {% for item in related %}
+          <li>
+            <a href="{{ url_for('document', doc_id=item.id) }}">
+              <span>{{ item.title }}</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <div class="aside-card aside-card--tint">
+        <p class="aside-label">Need a hand?</p>
+        <p class="aside-text">Ask in <strong>#ops-help</strong> or reach out to the playbook owner directly. For urgent safety issues, call the after-hours line.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Create account &middot; Harborline Operations Hub{% endblock %}
+{% block body_class %}page-login{% endblock %}
+{% block chrome %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+<main class="login-shell">
+  <section class="login-story" aria-label="About Operations Hub">
+    <a class="brand brand--light" href="{{ url_for('index') }}" aria-label="Harborline Operations Hub home">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" role="img" focusable="false">
+          <rect width="36" height="36" rx="10" fill="currentColor"/>
+          <path d="M7 20.5c3.4-4.7 6.8-4.7 10.2 0s6.8 4.7 11.6 0" fill="none" stroke="#143c32" stroke-width="2.3" stroke-linecap="round"/>
+          <path d="M7 26.5c3.4-3.8 6.8-3.8 10.2 0s6.8 3.8 11.6 0" fill="none" stroke="#143c32" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+          <circle cx="25.6" cy="11" r="2.5" fill="#f7f0e2"/>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <span class="brand__name">Harborline</span>
+        <span class="brand__sub">Operations Hub</span>
+      </span>
+    </a>
+
+    <div class="story-body">
+      <p class="story-kicker">Built for the people who keep freight moving</p>
+      <h1>Clear answers<br>for every shift.</h1>
+      <p class="story-lede">Playbooks, policies, and field guidance from across Harborline, gathered in one calm place.</p>
+
+      <ul class="story-points">
+        <li>
+          <span class="story-num">01</span>
+          <span><strong>Step-by-step playbooks</strong> for the dock, the road, and the desk.</span>
+        </li>
+        <li>
+          <span class="story-num">02</span>
+          <span><strong>Owned and current.</strong> Every guide names the team that keeps it accurate.</span>
+        </li>
+        <li>
+          <span class="story-num">03</span>
+          <span><strong>One shared source.</strong> The same answer for every terminal and time zone.</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="story-foot">
+      <span class="story-foot__dot" aria-hidden="true"></span>
+      Regional Dispatch &middot; Pacific Northwest
+    </div>
+  </section>
+
+  <section class="login-panel">
+    <div class="login-card">
+      <p class="eyebrow">New here</p>
+      <h2>Create your Operations Hub account</h2>
+      <p class="login-sub">Use a throwaway email and password &mdash; this is a training sandbox. Your account behaves like any other employee account.</p>
+
+      {% if error %}
+      <div class="alert alert--error" role="alert">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 6.2v4.5M10 13.6v.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>{{ error }}</span>
+      </div>
+      {% endif %}
+
+      <form class="auth-form" method="post" action="{{ url_for('register') }}" novalidate>
+        <div class="field">
+          <label for="display_name">Full name</label>
+          <input id="display_name" name="display_name" type="text" autocomplete="name" placeholder="Alex Rivera" value="{{ display_name }}" maxlength="80" required autofocus>
+        </div>
+        <div class="field">
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="you@harborline.example" value="{{ email }}" required>
+        </div>
+        <div class="field">
+          <div class="field__row">
+            <label for="password">Password</label>
+            <span class="field__hint">At least 8 characters</span>
+          </div>
+          <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Choose a password" required>
+        </div>
+        <div class="field">
+          <label for="confirm_password">Confirm password</label>
+          <input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" placeholder="Type it again" required>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">
+          Create account
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+
+      <div class="demo-card">
+        <div class="demo-card__head">
+          <span class="demo-card__title">Sandbox reminder</span>
+          <span class="demo-card__badge">Training only</span>
+        </div>
+        <p>All accounts share this sandbox. Never enter a real email, real password, or personal information. The environment resets with <code>./lab.sh clean</code>.</p>
+      </div>
+
+      <p class="login-help">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+    </div>
+
+    <p class="login-legal">Authorized Harborline personnel only. Activity may be recorded for quality and training purposes.</p>
+  </section>
+</main>
+{% endblock %}

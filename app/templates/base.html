@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Harborline Operations Hub{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='favicon.svg') }}" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <div class="sandbox-bar" role="note" aria-label="Training sandbox warning">
+    <div class="sandbox-bar__inner">
+      <span class="sandbox-tag">Training sandbox</span>
+      <span>Intentionally vulnerable. Use demo data only &mdash; never enter real credentials or information.</span>
+      <a href="{{ url_for('safety') }}">About this environment</a>
+    </div>
+  </div>
+
+  {% block chrome %}
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="Harborline Operations Hub home">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" role="img" focusable="false">
+            <rect width="36" height="36" rx="10" fill="currentColor"/>
+            <path d="M7 20.5c3.4-4.7 6.8-4.7 10.2 0s6.8 4.7 11.6 0" fill="none" stroke="#f7f0e2" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M7 26.5c3.4-3.8 6.8-3.8 10.2 0s6.8 3.8 11.6 0" fill="none" stroke="#f7f0e2" stroke-width="2.1" stroke-linecap="round" opacity=".55"/>
+            <circle cx="25.6" cy="11" r="2.5" fill="#e5a052"/>
+          </svg>
+        </span>
+        <span class="brand__text">
+          <span class="brand__name">Harborline</span>
+          <span class="brand__sub">Operations Hub</span>
+        </span>
+      </a>
+
+      {% if request.endpoint != 'login' %}
+      <nav class="main-nav" aria-label="Primary">
+        <a class="nav-link {{ 'is-active' if request.endpoint in ('search', 'document') else '' }}" href="{{ url_for('search') }}">Handbook</a>
+        {% if user %}
+        <a class="nav-link {{ 'is-active' if request.endpoint == 'profile' else '' }}" href="{{ url_for('profile') }}">My profile</a>
+        {% endif %}
+      </nav>
+
+      <div class="header-account">
+        {% if user %}
+        <div class="account-chip">
+          <span class="avatar avatar--sm" aria-hidden="true">{{ user.initials }}</span>
+          <span class="account-chip__text">
+            <span class="account-chip__name">{{ user.display_name }}</span>
+            <span class="account-chip__role">{{ user.role }}</span>
+          </span>
+        </div>
+        <a class="signout-link" href="{{ url_for('logout') }}">
+          <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M8 4H5.5A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8M12.5 6.5 16 10l-3.5 3.5M16 10H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Sign out</span>
+        </a>
+        {% else %}
+        <a class="btn btn--primary btn--sm" href="{{ url_for('login') }}">Sign in</a>
+        {% endif %}
+      </div>
+      {% endif %}
+    </div>
+  </header>
+  {% endblock %}
+
+  {% block content %}{% endblock %}
+
+  {% block footer %}
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <span>&copy; 2026 Harborline Logistics. Internal training build.</span>
+      <span class="footer-meta">Operations Hub <span aria-hidden="true">&middot;</span> v2.4</span>
+    </div>
+  </footer>
+  {% endblock %}
+</body>
+</html>
